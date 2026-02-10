@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Fila da Coca</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: #f4f4f4;
+        padding: 30px;
+    }
+
+    h1 {
+        color: #c40000;
+    }
+
+    input {
+        padding: 10px;
+        width: 250px;
+        margin-right: 10px;
+    }
+
+    button {
+        padding: 10px 20px;
+        margin: 5px;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+        background: #c40000;
+        color: white;
+        font-weight: bold;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    li {
+        background: white;
+        margin: 5px auto;
+        width: 300px;
+        padding: 8px;
+        border-radius: 5px;
+    }
+
+    #resultado {
+        font-size: 20px;
+        margin-top: 20px;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🥤 Fila da Coca</h1>
+
+<input type="text" id="nomeInput" placeholder="Digite um nome">
+<button onclick="adicionarNome()">Adicionar</button>
+
+<ul id="lista"></ul>
+
+<button onclick="sortear()">Sortear Nome</button>
+
+<div id="resultado"></div>
+
+<script>
+let nomes = [];
+
+function adicionarNome() {
+    let input = document.getElementById("nomeInput");
+    let nome = input.value.trim();
+
+    if(nome !== "") {
+        nomes.push(nome);
+        atualizarLista();
+        input.value = "";
+    }
+}
+
+function atualizarLista() {
+    let lista = document.getElementById("lista");
+    lista.innerHTML = "";
+
+    nomes.forEach((nome) => {
+        let li = document.createElement("li");
+        li.textContent = nome;
+        lista.appendChild(li);
+    });
+}
+
+function sortear() {
+    if(nomes.length === 0) {
+        alert("Adicione pelo menos um nome!");
+        return;
+    }
+
+    let sorteado = nomes[Math.floor(Math.random() * nomes.length)];
+
+    document.getElementById("resultado").innerText =
+        "🎉 Sorteado: " + sorteado;
+
+    let mensagem = encodeURIComponent(
+        `Fila da Coca 🥤\n\nO sorteado foi: ${sorteado}`
+    );
+
+    let numero = "5534991159733";
+
+    window.open(`https://wa.me/${numero}?text=${mensagem}`, "_blank");
+}
+</script>
+
+</body>
+</html>
